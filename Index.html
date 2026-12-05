@@ -450,6 +450,7 @@
   <div class="toast" id="toast"></div>
 
   <script>
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbycmPh3o0DS_SmO0K6p5BdR9qFCdog7qd6SS3a6-BPUDBDKq7aEhnurX_3KfIftIXjs/exec';
     const DEFAULT_CONFIG = {
       products: [
         { code: 'small', name: 'ছোট', origin: 'নোয়াখালী ও বাগেরহাট', sizeInfo: '৩০০–৪০০ মিলি মিষ্টি পানি', price: 65 },
@@ -614,38 +615,52 @@
       else { state.appliedCoupon = null; msgEl.style.color = '#dc2626'; msgEl.textContent = 'দুঃখিত, কুপন কোডটি সঠিক নয়।'; }
       updateSummary();
     }
-    function handleOrderSubmit(e) {
-      e.preventDefault(); onManualQtyChange();
-      const payload = {
-        name: document.getElementById('custName').value.trim(),
-        phone: document.getElementById('custPhone').value.trim(),
-        address: document.getElementById('custAddress').value.trim(),
-        productCode: state.selectedProductCode,
-        quantity: state.quantity,
-        deliveryCode: state.selectedDeliveryCode,
-        couponCode: state.appliedCoupon ? state.appliedCoupon.code : '',
-        paymentCode: state.selectedPaymentCode,
-        senderAccount: document.getElementById('senderAccountInput').value.trim(),
-        trxId: document.getElementById('trxIdInput').value.trim()
-      };
-      const btn = document.getElementById('submitBtn'); btn.disabled = true; btn.textContent = 'অর্ডার প্রসেস হচ্ছে...';
-      if (isAppsScript()) {
-        google.script.run.withSuccessHandler(res => {
-          btn.disabled = false; btn.textContent = 'অর্ডার কনফার্ম করুন'; showSuccessModal(res);
-          document.getElementById('orderForm').reset(); state.quantity = 10; state.appliedCoupon = null;
-          document.getElementById('couponMsg').textContent = ''; document.getElementById('qtyInput').value = 10; updateSummary();
-        }).withFailureHandler(err => {
-          btn.disabled = false; btn.textContent = 'অর্ডার কনফার্ম করুন'; showToast(err.message || 'অর্ডার সাবমিট করতে সমস্যা হয়েছে।');
-        }).submitOrder(payload);
-      } else {
-        setTimeout(() => {
-          const p = state.config.products.find(x => x.code === payload.productCode);
-          const today = new Date().toISOString().slice(0, 10);
-          btn.disabled = false; btn.textContent = 'অর্ডার কনফার্ম করুন';
-          const pm = (state.config.paymentMethods || DEFAULT_CONFIG.paymentMethods).find(m => m.code === payload.paymentCode); showSuccessModal({ orderId: 'DAAB-PREVIEW-001', dateSheet: today, productName: p ? p.name : 'মাঝারি', quantity: payload.quantity, totalPayable: document.getElementById('summaryGrandTotal').textContent, paymentMethod: pm ? pm.name : 'Cash on Delivery' });
-        }, 450);
-      }
-    }
+async function handleOrderSubmit(e) {
+  e.preventDefault();
+  onManualQtyChange();
+
+  const payload = {
+    name: document.getElementById('custName').value.trim(),
+    phone: document.getElementById('custPhone').value.trim(),
+    address: document.getElementById('custAddress').value.trim(),
+    productCode: state.selectedProductCode,
+    quantity: state.quantity,
+    deliveryCode: state.selectedDeliveryCode,
+    couponCode: state.appliedCoupon ? state.appliedCoupon.code : '',
+    paymentCode: state.selectedPaymentCode,
+    senderAccount: document.getElementById('senderAccountInput').value.trim(),
+    trxId: document.getElementById('trxIdInput').value.trim()
+  };
+
+  const btn = document.getElementById('submitBtn');
+  btn.disabled = true;
+  btn.textContent = 'অর্ডার প্রসেস হচ্ছে...';
+
+  try {
+    const response = await fetch(APPS_SCRIPT_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    });
+    const res = await response.json();
+    if (!res.success) throw new Error(res.error || 'অর্ডার সাবমিট করতে সমস্যা হয়েছে।');
+
+    showSuccessModal(res);
+    document.getElementById('orderForm').reset();
+    state.quantity = 10;
+    state.appliedCoupon = null;
+    state.selectedPaymentCode = 'cod';
+    document.getElementById('couponMsg').textContent = '';
+    document.getElementById('qtyInput').value = 10;
+    renderPaymentSelector();
+    updateSummary();
+  } catch (err) {
+    showToast(err.message || 'অর্ডার সাবমিট করতে সমস্যা হয়েছে।');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'অর্ডার কনফার্ম করুন';
+  }
+}
     function showSuccessModal(res) {
       const totalDisplay = typeof res.totalPayable === 'number' ? `৳ ${res.totalPayable.toLocaleString('en-US')}` : res.totalPayable;
       document.getElementById('modalDetails').innerHTML = `
@@ -658,20 +673,31 @@
       document.getElementById('successModal').classList.add('open');
     }
     function closeModal() { document.getElementById('successModal').classList.remove('open'); }
-    function initApp() {
-      renderSamples(); renderTypeSelector(); renderDeliverySelector(); renderPaymentSelector(); updateSummary();
-      if (isAppsScript()) {
-        google.script.run.withSuccessHandler(cfg => {
-          if (cfg && cfg.products && cfg.products.length) {
-            state.config = cfg;
-            state.selectedProductCode = cfg.products[1] ? cfg.products[1].code : cfg.products[0].code;
-            if (cfg.deliveryAreas && cfg.deliveryAreas.length) state.selectedDeliveryCode = cfg.deliveryAreas[0].code;
-            if (cfg.paymentMethods && cfg.paymentMethods.length) state.selectedPaymentCode = cfg.paymentMethods[0].code;
-            renderSamples(); renderTypeSelector(); renderDeliverySelector(); renderPaymentSelector(); updateSummary();
-          }
-        }).getConfig();
-      }
+    async function initApp() {
+  renderSamples();
+  renderTypeSelector();
+  renderDeliverySelector();
+  renderPaymentSelector();
+  updateSummary();
+
+  try {
+    const response = await fetch(APPS_SCRIPT_URL);
+    const cfg = await response.json();
+    if (cfg && cfg.products && cfg.products.length) {
+      state.config = cfg;
+      state.selectedProductCode = cfg.products[1] ? cfg.products[1].code : cfg.products[0].code;
+      if (cfg.deliveryAreas && cfg.deliveryAreas.length) state.selectedDeliveryCode = cfg.deliveryAreas[0].code;
+      if (cfg.paymentMethods && cfg.paymentMethods.length) state.selectedPaymentCode = cfg.paymentMethods[0].code;
+      renderSamples();
+      renderTypeSelector();
+      renderDeliverySelector();
+      renderPaymentSelector();
+      updateSummary();
     }
+  } catch (err) {
+    console.warn('Config load fallback used:', err);
+  }
+}
     window.addEventListener('DOMContentLoaded', initApp);
   </script>
 </body>
