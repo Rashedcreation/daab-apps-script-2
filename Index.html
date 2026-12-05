@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>তাজা ডাব — খাঁটি বাগানের ডাব ও হোম ডেলিভারি</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --green-950: #062c1b;
+      --green-900: #0b4228;
+      --green-800: #115936;
+      --green-700: #167347;
+      --green-600: #1f8a54;
+      --green-500: #2ea463;
+      --green-100: #e8f6ee;
+      --green-50: #f3fbf6;
+      --amber-500: #d4a017;
+      --amber-100: #fef6d8;
+      --slate-900: #0f172a;
+      --slate-700: #334155;
+      --slate-500: #64748b;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --white: #ffffff;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 10px 28px rgba(11, 66, 40, 0.09);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', 'Noto Sans Bengali', 'Hind Siliguri', sans-serif;
+      background: #f7faf8;
+      color: var(--slate-900);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 18px; }
+    .navbar {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--slate-200);
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--green-900); font-weight: 700; font-size: 1.25rem; }
+    .brand-badge { width: 38px; height: 38px; border-radius: 10px; background: linear-gradient(135deg, var(--green-700), var(--green-500)); display: grid; place-items: center; color: #fff; font-size: 1.2rem; }
+    .nav-links { display: flex; align-items: center; gap: 22px; list-style: none; }
+    .nav-links a { text-decoration: none; color: var(--slate-700); font-weight: 500; font-size: 0.96rem; transition: color 0.15s; }
+    .nav-links a:hover { color: var(--green-700); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-family: inherit; font-weight: 600; border: none; border-radius: 10px; cursor: pointer; text-decoration: none; transition: transform 0.15s, box-shadow 0.15s, background 0.15s; }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary { background: linear-gradient(135deg, var(--green-700), var(--green-600)); color: #fff; padding: 11px 20px; box-shadow: 0 6px 16px rgba(22, 115, 71, 0.24); }
+    .btn-primary:hover { background: linear-gradient(135deg, var(--green-800), var(--green-700)); }
+
+    .hero { padding: 36px 0 48px; background: radial-gradient(circle at top right, #dff5e8 0%, #f7faf8 60%); }
+    .hero-poster {
+      display: grid; grid-template-columns: 1.25fr 0.95fr; gap: 32px; align-items: center;
+      background: linear-gradient(135deg, var(--green-950) 0%, var(--green-800) 65%, #1c7a4b 100%);
+      color: #fff; border-radius: 24px; padding: 40px;
+      box-shadow: 0 22px 48px rgba(6, 44, 27, 0.2);
+    }
+    .hero-pill { display: inline-flex; align-items: center; gap: 8px; background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.22); color: #d8f8e5; padding: 6px 14px; border-radius: 999px; font-size: 0.88rem; font-weight: 500; margin-bottom: 16px; }
+    .hero h1 { font-size: clamp(1.75rem, 3.2vw, 2.65rem); line-height: 1.25; font-weight: 700; margin-bottom: 14px; }
+    .hero p.lead { color: #d6efe0; font-size: 1.05rem; margin-bottom: 22px; max-width: 58ch; }
+    .benefits-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 26px; }
+    .benefit-chip { background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 12px; padding: 10px 12px; display: flex; align-items: flex-start; gap: 10px; font-size: 0.9rem; }
+    .benefit-chip strong { display: block; color: #fff; font-size: 0.94rem; }
+    .benefit-chip span { color: #ccead8; font-size: 0.82rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn-hero-light { background: #ffffff; color: var(--green-900); padding: 12px 22px; font-size: 1rem; }
+    .btn-hero-light:hover { background: #e9f9ef; }
+    .btn-hero-ghost { background: rgba(255, 255, 255, 0.14); color: #fff; border: 1px solid rgba(255, 255, 255, 0.3); padding: 12px 22px; font-size: 1rem; }
+    .hero-visual { display: flex; flex-direction: column; align-items: center; justify-content: center; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 20px; padding: 24px; text-align: center; }
+    .hero-visual-caption { margin-top: 12px; font-size: 0.92rem; color: #dcf7e6; font-weight: 500; }
+
+    .section { padding: 46px 0; }
+    .section-header { text-align: center; max-width: 680px; margin: 0 auto 32px; }
+    .section-tag { display: inline-block; background: var(--green-100); color: var(--green-800); font-weight: 600; font-size: 0.85rem; padding: 4px 12px; border-radius: 999px; margin-bottom: 8px; }
+    .section-header h2 { font-size: clamp(1.5rem, 2.5vw, 2.05rem); color: var(--slate-900); margin-bottom: 8px; }
+    .section-header p { color: var(--slate-500); font-size: 0.98rem; }
+
+    .samples-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+    .sample-card { background: var(--white); border: 1px solid var(--slate-200); border-radius: var(--radius-lg); padding: 20px; display: flex; flex-direction: column; box-shadow: var(--shadow-sm); transition: transform 0.18s, box-shadow 0.18s, border-color 0.18s; }
+    .sample-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: var(--green-500); }
+    .sample-img-box { height: 150px; border-radius: 14px; background: linear-gradient(180deg, #eefaf2 0%, #dcf4e5 100%); display: grid; place-items: center; margin-bottom: 16px; position: relative; }
+    .size-pill { position: absolute; top: 10px; left: 10px; background: var(--green-800); color: #fff; font-size: 0.78rem; font-weight: 600; padding: 3px 10px; border-radius: 999px; }
+    .sample-card h3 { font-size: 1.2rem; color: var(--slate-900); margin-bottom: 6px; }
+    .sample-meta { list-style: none; font-size: 0.9rem; color: var(--slate-700); margin-bottom: 14px; display: flex; flex-direction: column; gap: 5px; }
+    .sample-meta li strong { color: var(--green-900); }
+    .sample-price-row { margin-top: auto; padding-top: 12px; border-top: 1px dashed var(--slate-200); display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 14px; }
+    .sample-price { font-size: 1.35rem; font-weight: 700; color: var(--green-700); }
+    .sample-price small { font-size: 0.85rem; font-weight: 500; color: var(--slate-500); }
+
+    .packages-section { background: #ffffff; border-top: 1px solid var(--slate-200); border-bottom: 1px solid var(--slate-200); }
+    .packages-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; align-items: stretch; }
+    .pkg-card { background: #fff; border: 1.5px solid var(--slate-200); border-radius: 18px; padding: 22px 18px; display: flex; flex-direction: column; transition: transform 0.18s, box-shadow 0.18s; }
+    .pkg-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+    .pkg-card.featured { border: 2px solid var(--amber-500); background: linear-gradient(180deg, #fffdf4 0%, #ffffff 45%); box-shadow: 0 12px 30px rgba(212, 160, 23, 0.14); }
+    .pkg-badge { display: inline-block; align-self: flex-start; font-size: 0.78rem; font-weight: 700; padding: 4px 12px; border-radius: 999px; margin-bottom: 14px; }
+    .pkg-badge.green { background: var(--green-100); color: var(--green-800); }
+    .pkg-badge.gold { background: linear-gradient(90deg, #e7be43, #c99411); color: #fff; }
+    .pkg-badge.amber { background: var(--amber-100); color: #8c6200; }
+    .pkg-badge.dark { background: var(--green-900); color: #fff; }
+    .pkg-title { font-size: 1.18rem; font-weight: 700; color: var(--green-900); margin-bottom: 8px; min-height: 52px; }
+    .pkg-qty-row { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .pkg-qty { font-size: 1.85rem; font-weight: 700; color: var(--slate-900); line-height: 1.1; }
+    .pkg-sub { font-size: 0.8rem; color: var(--slate-500); line-height: 1.3; }
+    .pkg-desc { font-size: 0.88rem; color: var(--slate-700); margin-bottom: 14px; }
+    .pkg-list { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 0.87rem; color: var(--slate-700); margin-bottom: 18px; }
+    .pkg-list li { display: flex; align-items: flex-start; gap: 8px; }
+    .pkg-list li::before { content: "✓"; display: inline-grid; place-items: center; width: 18px; height: 18px; flex-shrink: 0; border-radius: 50%; border: 1.5px solid var(--green-600); color: var(--green-700); font-size: 0.72rem; font-weight: 700; margin-top: 2px; }
+    .pkg-delivery-note { margin-top: auto; background: var(--green-50); color: var(--green-800); text-align: center; font-size: 0.82rem; font-weight: 600; padding: 8px 10px; border-radius: 8px; margin-bottom: 12px; }
+    .btn-pkg { width: 100%; background: var(--green-900); color: #fff; padding: 11px 14px; font-size: 0.94rem; border-radius: 10px; }
+    .btn-pkg:hover { background: var(--green-800); }
+
+    .order-wrapper { max-width: 780px; margin: 0 auto; background: var(--white); border: 1px solid var(--slate-200); border-radius: 22px; padding: 32px; box-shadow: var(--shadow-md); }
+    .order-head { margin-bottom: 22px; padding-bottom: 16px; border-bottom: 1px solid var(--slate-200); }
+    .order-head h2 { font-size: 1.5rem; font-weight: 700; color: var(--slate-900); margin-bottom: 4px; }
+    .order-head p { font-size: 0.94rem; color: var(--slate-500); }
+    .form-group { margin-bottom: 18px; }
+    .form-label { display: block; font-weight: 600; font-size: 0.95rem; margin-bottom: 7px; color: var(--slate-900); }
+    .req { color: #dc2626; }
+    .form-control { width: 100%; font-family: inherit; font-size: 0.98rem; padding: 12px 14px; border: 1.5px solid var(--slate-200); border-radius: 10px; background: #fff; color: var(--slate-900); transition: border-color 0.15s, box-shadow 0.15s; }
+    .form-control:focus { outline: none; border-color: var(--green-600); box-shadow: 0 0 0 3px rgba(46, 164, 99, 0.15); }
+
+    .product-select-box { border: 1.5px solid #cde9d7; background: #f9fdfa; border-radius: 16px; padding: 18px; margin-bottom: 20px; }
+    .type-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 16px; }
+    .type-option { border: 1.5px solid var(--slate-200); background: #fff; border-radius: 12px; padding: 10px 8px; text-align: center; cursor: pointer; transition: all 0.15s; }
+    .type-option.active { border-color: var(--green-600); background: var(--green-50); box-shadow: 0 0 0 2px rgba(31, 138, 84, 0.15); }
+    .type-option .t-name { display: block; font-weight: 700; font-size: 0.98rem; color: var(--slate-900); }
+    .type-option .t-price { display: block; font-size: 0.85rem; color: var(--green-700); font-weight: 600; }
+
+    .qty-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; background: #fff; border: 1px solid var(--green-500); border-radius: 12px; padding: 12px 16px; }
+    .qty-info strong { display: block; font-size: 1rem; color: var(--slate-900); }
+    .qty-info span { font-size: 0.85rem; color: var(--green-700); font-weight: 600; }
+    .qty-stepper { display: inline-flex; align-items: center; border: 1.5px solid var(--slate-200); border-radius: 999px; overflow: hidden; background: #fff; }
+    .qty-btn { width: 38px; height: 38px; border: none; background: #f8fafc; font-size: 1.2rem; font-weight: 700; color: var(--slate-900); cursor: pointer; display: grid; place-items: center; }
+    .qty-btn:hover { background: var(--green-100); color: var(--green-800); }
+    .qty-input { width: 64px; text-align: center; border: none; font-family: inherit; font-size: 1.05rem; font-weight: 700; color: var(--slate-900); outline: none; }
+
+    .delivery-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 20px; }
+    .delivery-option { border: 1.5px solid var(--slate-200); border-radius: 12px; padding: 12px 14px; text-align: center; font-weight: 600; font-size: 0.95rem; cursor: pointer; background: #fff; transition: all 0.15s; }
+    .delivery-option.active { border-color: var(--green-600); background: var(--green-50); color: var(--green-900); }
+
+    .summary-box { background: #f7fbf8; border: 1px solid #d9efe1; border-radius: 16px; padding: 20px; margin-bottom: 18px; }
+    .summary-title { font-size: 1.05rem; font-weight: 700; margin-bottom: 12px; color: var(--slate-900); }
+    .summary-row { display: flex; justify-content: space-between; align-items: center; padding: 7px 0; font-size: 0.96rem; color: var(--slate-700); }
+    .summary-divider { border: none; border-top: 1px solid #dceee2; margin: 8px 0; }
+    .coupon-row { display: flex; gap: 8px; margin: 12px 0; background: #fff; border: 1px solid var(--slate-200); border-radius: 10px; padding: 5px; }
+    .coupon-row input { flex: 1; border: none; padding: 8px 10px; font-family: inherit; font-size: 0.95rem; outline: none; }
+    .btn-coupon { background: var(--green-600); color: #fff; padding: 8px 16px; border-radius: 8px; font-size: 0.9rem; }
+    .coupon-msg { font-size: 0.85rem; margin-bottom: 8px; font-weight: 600; }
+    .summary-total { display: flex; justify-content: space-between; align-items: center; padding-top: 10px; font-size: 1.15rem; font-weight: 700; }
+    .summary-total .amount { color: var(--green-700); font-size: 1.3rem; }
+    .btn-submit { width: 100%; background: linear-gradient(135deg, #3ea768, #288c52); color: #fff; font-size: 1.1rem; padding: 15px; border-radius: 12px; box-shadow: 0 10px 24px rgba(40, 140, 82, 0.28); }
+    .btn-submit:disabled { opacity: 0.7; cursor: not-allowed; }
+    .cod-note { text-align: center; margin-top: 12px; font-size: 0.9rem; color: var(--green-700); font-weight: 600; }
+
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); display: none; align-items: center; justify-content: center; padding: 18px; z-index: 100; }
+    .modal-backdrop.open { display: flex; }
+    .modal-card { background: #fff; border-radius: 20px; max-width: 440px; width: 100%; padding: 28px; text-align: center; box-shadow: 0 24px 50px rgba(0, 0, 0, 0.25); }
+    .modal-icon { width: 60px; height: 60px; border-radius: 50%; background: var(--green-100); color: var(--green-700); display: grid; place-items: center; font-size: 1.8rem; margin: 0 auto 14px; }
+    .modal-card h3 { font-size: 1.35rem; margin-bottom: 8px; color: var(--green-900); }
+    .modal-details { background: var(--green-50); border-radius: 12px; padding: 14px; margin: 16px 0; text-align: left; font-size: 0.92rem; }
+    .toast { position: fixed; bottom: 22px; right: 22px; background: var(--green-900); color: #fff; padding: 12px 18px; border-radius: 10px; font-size: 0.92rem; font-weight: 500; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2); display: none; z-index: 90; }
+    footer { background: var(--green-950); color: #cde8d8; text-align: center; padding: 26px 18px; margin-top: 40px; font-size: 0.92rem; }
+
+        .payment-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
+    .payment-option { border: 1.5px solid var(--slate-200); border-radius: 12px; padding: 11px 10px; text-align: center; font-weight: 600; font-size: 0.9rem; cursor: pointer; background: #fff; transition: all 0.15s; }
+    .payment-option.active { border-color: var(--green-600); background: var(--green-50); color: var(--green-900); box-shadow: 0 0 0 2px rgba(31, 138, 84, 0.12); }
+    .payment-details-box { display: none; background: #f8fbf9; border: 1.5px dashed var(--green-600); border-radius: 14px; padding: 16px; margin-bottom: 20px; }
+    .payment-details-box.show { display: block; }
+    .account-banner { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; background: #fff; border: 1px solid #cce7d6; border-radius: 10px; padding: 10px 14px; margin: 10px 0 14px; }
+    .account-banner code { font-family: 'Inter', monospace; font-size: 0.86rem; font-weight: 700; color: var(--green-900); background: var(--green-50); padding: 4px 8px; border-radius: 6px; }
+    .btn-copy { background: var(--green-100); color: var(--green-900); border: 1px solid #b8dfc7; padding: 6px 12px; font-size: 0.84rem; border-radius: 8px; cursor: pointer; font-weight: 600; }
+    .payment-inputs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    @media (max-width: 640px) { .payment-grid, .payment-inputs { grid-template-columns: 1fr; } }
+
+    @media (max-width: 980px) {
+      .hero-poster { grid-template-columns: 1fr; padding: 28px; }
+      .samples-grid, .packages-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .benefits-grid, .samples-grid, .packages-grid, .type-grid, .delivery-grid { grid-template-columns: 1fr; }
+      .order-wrapper { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-badge">🥥</span>
+        <span>ইনসাফ ফল ভান্ডার</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#benefits">স্বাস্থ্য উপকারিতা</a></li>
+        <li><a href="#samples">ডাবের ধরন</a></li>
+        <li><a href="#packages">প্যাকেজ</a></li>
+        <li><a href="#order-section">অর্ডার করুন</a></li>
+      </ul>
+      <a href="#order-section" class="btn btn-primary">অর্ডার করুন</a>
+    </div>
+  </nav>
+
+  <header id="top" class="hero">
+    <div class="container">
+      <div class="hero-poster" id="benefits">
+        <div>
+          <span class="hero-pill">🌿 ১০০% খাঁটি বাগানের ডাব • সরাসরি হোম ডেলিভারি</span>
+          <h1>প্রাকৃতিক সতেজতা ও সুস্বাস্থ্যের জন্য বাগান থেকে সরাসরি তাজা ডাব</h1>
+          <p class="lead">
+            কৃত্রিম পানীয় নয়—প্রতিদিন পান করুন খাঁটি ডাবের মিষ্টি পানি। প্রাকৃতিক ইলেকট্রোলাইট, পটাশিয়াম ও খনিজ সমৃদ্ধ তাজা ডাব শরীর ঠান্ডা রাখে এবং তাৎক্ষণিক শক্তি জোগায়।
+          </p>
+          <div class="benefits-grid">
+            <div class="benefit-chip"><span>💧</span><div><strong>প্রাকৃতিক ইলেকট্রোলাইট</strong><span>পানিশূন্যতা ও ক্লান্তি দ্রুত দূর করে</span></div></div>
+            <div class="benefit-chip"><span>❤️</span><div><strong>হার্ট ও প্রেশার নিয়ন্ত্রণ</strong><span>পটাশিয়াম রক্তচাপ স্বাভাবিক রাখে</span></div></div>
+            <div class="benefit-chip"><span>🛡️</span><div><strong>রোগ প্রতিরোধ ক্ষমতা</strong><span>অ্যান্টিঅক্সিডেন্ট ও ভিটামিন সমৃদ্ধ</span></div></div>
+            <div class="benefit-chip"><span>🌴</span><div><strong>দক্ষিণাঞ্চলের সেরা বাগান</strong><span>নোয়াখালী ও বরিশালের বাছাইকৃত ডাব</span></div></div>
+          </div>
+          <div class="hero-actions">
+            <a href="#order-section" class="btn btn-hero-light">এখনই অর্ডার করুন (সর্বনিম্ন ১০ পিস)</a>
+            <a href="#packages" class="btn btn-hero-ghost">প্যাকেজ সমূহ দেখুন</a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <svg width="240" height="220" viewBox="0 0 240 220" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="তাজা ডাবের পোস্টার">
+            <circle cx="120" cy="115" r="88" fill="#1b7a4a" opacity="0.45"/>
+            <ellipse cx="120" cy="186" rx="68" ry="12" fill="#052315" opacity="0.4"/>
+            <path d="M148 34L126 92" stroke="#fef08a" stroke-width="7" stroke-linecap="round"/>
+            <path d="M148 34L172 28" stroke="#fef08a" stroke-width="7" stroke-linecap="round"/>
+            <path d="M62 122C62 82 88 54 120 54C152 54 178 82 178 122C178 160 152 184 120 184C88 184 62 160 62 122Z" fill="#34a853"/>
+            <path d="M120 54C152 54 178 82 178 122C178 160 152 184 120 184V54Z" fill="#238641"/>
+            <ellipse cx="120" cy="78" rx="34" ry="14" fill="#d9f2df"/>
+            <ellipse cx="120" cy="78" rx="24" ry="9" fill="#f5fff8"/>
+            <ellipse cx="120" cy="79" rx="16" ry="5" fill="#bae6fd"/>
+            <path d="M44 88C54 68 74 62 86 68C74 82 58 92 44 88Z" fill="#86efac"/>
+            <path d="M196 146C184 130 166 128 156 136C168 148 184 152 196 146Z" fill="#86efac"/>
+            <path d="M52 135C52 135 45 145 45 150C45 154 48 157 52 157C56 157 59 154 59 150C59 145 52 135 52 135Z" fill="#bae6fd"/>
+            <path d="M192 92C192 92 186 100 186 104C186 107 188.5 110 192 110C195.5 110 198 107 198 104C198 100 192 92 192 92Z" fill="#bae6fd"/>
+          </svg>
+          <div class="hero-visual-caption">১০০% অর্গানিক • কোনো প্রিজারভেটিভ নেই • ক্যাশ অন ডেলিভারি</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section id="samples" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">ডাবের কালেকশন</span>
+        <h2>আমাদের তাজা ডাবের স্যাম্পল ও ধরন</h2>
+        <p>আপনার পছন্দমতো সাইজ বেছে নিন। প্রতিটি ডাব বাগান থেকে সরাসরি বাছাইকৃত ও মিষ্টি পানির নিশ্চয়তাসম্পন্ন।</p>
+      </div>
+      <div class="samples-grid" id="samplesGrid"></div>
+    </div>
+  </section>
+
+  <section id="packages" class="section packages-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">বিশেষ প্যাকেজ</span>
+        <h2>পরিবার ও ব্যবসার জন্য সাশ্রয়ী ডাব প্যাকেজ</h2>
+        <p>পরিবার, অনুষ্ঠান কিংবা ব্যবসা — প্রয়োজন অনুযায়ী প্যাকেজ বেছে সরাসরি অর্ডার করুন।</p>
+      </div>
+      <div class="packages-grid">
+        <div class="pkg-card">
+          <span class="pkg-badge green">মিনিমাম অর্ডার (১০ পিস)</span>
+          <div class="pkg-title">ফ্যামিলি ফ্রেশ প্যাক</div>
+          <div class="pkg-qty-row"><span class="pkg-qty">১০<br/>পিস</span><span class="pkg-sub">(ছোট পরিবার ও দৈনিক সতেজতা)</span></div>
+          <p class="pkg-desc">প্রতিদিনের সুস্থতা ও গরমে প্রশান্তির জন্য সেরা তাজা ডাবের প্যাক। ৩–৪ জনের পরিবারের জন্য পারফেক্ট।</p>
+          <ul class="pkg-list">
+            <li>বাগান থেকে সরাসরি বাছাইকৃত তাজা ডাব</li>
+            <li>মিষ্টি পানি ও নরম শাঁসের ১০০% নিশ্চয়তা</li>
+            <li>৩–৪ দিনের পারিবারিক চাহিদার উপযুক্ত</li>
+            <li>খারাপ ডাব বের হলে ফ্রি রিপ্লেসমেন্ট</li>
+          </ul>
+          <div class="pkg-delivery-note">ঢাকায় দ্রুত হোম ডেলিভারি</div>
+          <button type="button" class="btn btn-pkg" onclick="selectPackage(10, 'medium')">১০ পিস অর্ডার করুন →</button>
+        </div>
+
+        <div class="pkg-card featured">
+          <span class="pkg-badge gold">সবচেয়ে জনপ্রিয় / Best Value</span>
+          <div class="pkg-title">সাপ্তাহিক হেলথ প্যাক</div>
+          <div class="pkg-qty-row"><span class="pkg-qty">২০<br/>পিস</span><span class="pkg-sub">(যৌথ পরিবার ও নিয়মিত পানীয়)</span></div>
+          <p class="pkg-desc">পুরো সপ্তাহ পরিবারের সবাই মিলে তাজা ডাবের পানি পান ও রোগ প্রতিরোধ ক্ষমতা বৃদ্ধির সেরা সেভিং প্যাক।</p>
+          <ul class="pkg-list">
+            <li>🎉 অগ্রাধিকার ভিত্তিক দ্রুত হোম ডেলিভারি</li>
+            <li>ছোট, মাঝারি বা মিক্স সাইজ নেওয়ার অপশন</li>
+            <li>পর্যাপ্ত মিষ্টি পানি ও কচি শাঁসের গ্যারান্টি</li>
+            <li>প্রতি পিসে সাশ্রয়ী রেগুলার অফার</li>
+          </ul>
+          <div class="pkg-delivery-note">🎉 ফ্রি ডেলিভারি সুবিধা (২০+ পিসে আলোচনা সাপেক্ষে)</div>
+          <button type="button" class="btn btn-pkg" onclick="selectPackage(20, 'mix')">২০ পিস অর্ডার করুন →</button>
+        </div>
+
+        <div class="pkg-card">
+          <span class="pkg-badge amber">সিজনাল স্টক সেভার</span>
+          <div class="pkg-title">মেগা ইভেন্ট ও পার্টি প্যাক</div>
+          <div class="pkg-qty-row"><span class="pkg-qty">৫০<br/>পিস</span><span class="pkg-sub">(বড় অনুষ্ঠান ও পারিবারিক মিলনমেলা)</span></div>
+          <p class="pkg-desc">পারিবারিক অনুষ্ঠান, মেহমানদারি, গায়ে হলুদ কিংবা কর্পোরেট আয়োজনে পরিবেশনের জন্য সেরা মেগা বান্ডেল।</p>
+          <ul class="pkg-list">
+            <li>প্রিমিয়াম গ্রেডিং ও বড় সাইজের বাছাই</li>
+            <li>অনুষ্ঠানের দিনেই তাজা ডেলিভারি</li>
+            <li>সর্বোচ্চ রিটেইল ডিসকাউন্ট সুবিধা</li>
+            <li>স্বাভাবিক তাপমাত্রায় দীর্ঘদিন সতেজ থাকে</li>
+          </ul>
+          <div class="pkg-delivery-note">🎉 স্পেশাল ডিসকাউন্ট + দ্রুত ডেলিভারি</div>
+          <button type="button" class="btn btn-pkg" onclick="selectPackage(50, 'large')">৫০ পিস অর্ডার করুন →</button>
+        </div>
+
+        <div class="pkg-card">
+          <span class="pkg-badge dark">বাণিজ্যিক বাল্ক সাপ্লাই</span>
+          <div class="pkg-title">বাণিজ্যিক ও পাইকারি সাপ্লাই</div>
+          <div class="pkg-qty-row"><span class="pkg-qty">১০০+<br/>পিস</span><span class="pkg-sub">(রেস্তোরাঁ, জিম ও খুচরা বিক্রেতা)</span></div>
+          <p class="pkg-desc">জুস বার, রেস্তোরাঁ, হাসপাতাল, জিম ও খুচরা বিক্রেতাদের জন্য বাগান থেকে সরাসরি পাইকারি চালান সরবরাহ।</p>
+          <ul class="pkg-list">
+            <li>সরাসরি বাগান থেকে আনলোড করা পাইকারি দর</li>
+            <li>ছোট, মাঝারি ও বড় — স্পেসিফিক গ্রেডিং</li>
+            <li>দৈনিক বা সাপ্তাহিক শিডিউলে নিয়মিত সাপ্লাই</li>
+            <li>কর্পোরেট বিল ও ইনভয়েস সুবিধা</li>
+          </ul>
+          <div class="pkg-delivery-note">🚛 সারা দেশে পিকআপ/ট্রাকে পৌঁছানোর ব্যবস্থা</div>
+          <button type="button" class="btn btn-pkg" onclick="selectPackage(100, 'mix')">১০০ পিস অর্ডার করুন →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="order-section" class="section">
+    <div class="container">
+      <div class="order-wrapper">
+        <div class="order-head">
+          <h2>Order now — cash on delivery</h2>
+          <p>আপনার নাম, মোবাইল নাম্বার ও সম্পূর্ণ ঠিকানা দিয়ে অর্ডার কনফার্ম করুন।</p>
+        </div>
+
+        <form id="orderForm" onsubmit="handleOrderSubmit(event)">
+          <div class="form-group">
+            <label class="form-label" for="custName">সম্পূর্ণ নাম <span class="req">*</span></label>
+            <input type="text" id="custName" class="form-control" placeholder="আপনার সম্পূর্ণ নাম লিখুন" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="custPhone">মোবাইল ফোন নাম্বার (Write In English) <span class="req">*</span></label>
+            <input type="tel" id="custPhone" class="form-control" placeholder="01XXXXXXXXX" pattern="01[3-9][0-9]{8}" maxlength="11" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="custAddress">সম্পূর্ণ ঠিকানা <span class="req">*</span></label>
+            <textarea id="custAddress" class="form-control" rows="3" placeholder="গ্রাম থানা উপজেলা জেলা উল্লেখ করে ঠিকানা দিন" required></textarea>
+          </div>
+
+          <div class="product-select-box">
+            <label class="form-label">ডাবের ধরন নির্বাচন করুন <span class="req">*</span></label>
+            <div class="type-grid" id="typeSelectorGrid"></div>
+
+            <div class="qty-bar">
+              <div class="qty-info">
+                <strong id="selectedItemTitle">মাঝারি ডাব</strong>
+                <span id="selectedUnitPriceText">৳ 85 / পিস (সর্বনিম্ন ১০ পিস)</span>
+              </div>
+              <div class="qty-stepper">
+                <button type="button" class="qty-btn" onclick="changeQty(-5)" aria-label="কোয়ান্টিটি কমান">−</button>
+                <input type="number" id="qtyInput" class="qty-input" value="10" min="10" step="1" onchange="onManualQtyChange()" oninput="onManualQtyInput()" />
+                <button type="button" class="qty-btn" onclick="changeQty(5)" aria-label="কোয়ান্টিটি বাড়ান">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">ডেলিভারি চার্জ</label>
+            <div class="delivery-grid" id="deliveryGrid"></div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">পেমেন্ট মেথড নির্বাচন করুন <span class="req">*</span></label>
+            <div class="payment-grid" id="paymentGrid"></div>
+            <div class="payment-details-box" id="paymentDetailsBox">
+              <div style="font-weight:700; color:var(--green-900);" id="paymentMethodTitle"></div>
+              <div style="font-size:0.88rem; color:var(--slate-700); margin-top:2px;" id="paymentInstructions"></div>
+              <div class="account-banner">
+                <code id="paymentAccountInfo"></code>
+                <button type="button" class="btn-copy" onclick="copyAccountInfo()">কপি করুন</button>
+              </div>
+              <div class="payment-inputs">
+                <div>
+                  <label class="form-label" for="senderAccountInput" style="font-size:0.86rem;">আপনার নাম্বার / অ্যাকাউন্ট নাম <span class="req">*</span></label>
+                  <input type="text" id="senderAccountInput" class="form-control" placeholder="যে নাম্বার/অ্যাকাউন্ট থেকে পাঠিয়েছেন" />
+                </div>
+                <div>
+                  <label class="form-label" for="trxIdInput" style="font-size:0.86rem;">Transaction ID (TrxID) / রেফারেন্স <span class="req">*</span></label>
+                  <input type="text" id="trxIdInput" class="form-control" placeholder="যেমন: 8N7A2X9K1L" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="summary-box">
+            <div class="summary-title">মূল্যের বিবরণ</div>
+            <div class="summary-row">
+              <span id="summaryItemLabel">মাঝারি ডাব × 10 পিস</span>
+              <span id="summaryItemSubtotal">৳ 850</span>
+            </div>
+            <hr class="summary-divider" />
+            <div class="summary-row"><span>পণ্যের সর্বমোট</span><span id="summaryProductTotal">৳ 850</span></div>
+            <div class="summary-row"><span>ডেলিভারি চার্জ</span><span id="summaryDeliveryCharge">৳ 70</span></div>
+            <div class="summary-row" id="discountRow" style="display:none; color:#15803d; font-weight:600;">
+              <span>কুপন ছাড় (<span id="appliedCouponName"></span>)</span>
+              <span id="summaryDiscount">- ৳ 0</span>
+            </div>
+            <div class="coupon-row">
+              <input type="text" id="couponInput" placeholder="কুপন কোড (যেমন: DAAB10)" />
+              <button type="button" class="btn btn-coupon" onclick="applyCoupon()">প্রয়োগ করুন</button>
+            </div>
+            <div class="coupon-msg" id="couponMsg"></div>
+            <hr class="summary-divider" />
+            <div class="summary-total"><span>সর্বমোট পরিশোধ</span><span class="amount" id="summaryGrandTotal">৳ 920</span></div>
+          </div>
+
+          <button type="submit" id="submitBtn" class="btn btn-submit">অর্ডার কনফার্ম করুন</button>
+          <div class="cod-note">⚡ Cash on delivery — pay when you receive your order.</div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">© 2026 তাজা ডাব — খাঁটি বাগানের ডাব ও বিশ্বস্ত হোম ডেলিভারি</div>
+  </footer>
+
+  <div class="modal-backdrop" id="successModal">
+    <div class="modal-card">
+      <div class="modal-icon">✓</div>
+      <h3>আপনার অর্ডারটি সফলভাবে সম্পন্ন হয়েছে!</h3>
+      <p style="color:#475569; font-size:0.94rem;">আমাদের প্রতিনিধি শীঘ্রই আপনার সাথে যোগাযোগ করে ডেলিভারি নিশ্চিত করবেন।</p>
+      <div class="modal-details" id="modalDetails"></div>
+      <button type="button" class="btn btn-primary" style="width:100%;" onclick="closeModal()">ঠিক আছে</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const DEFAULT_CONFIG = {
+      products: [
+        { code: 'small', name: 'ছোট', origin: 'নোয়াখালী ও বাগেরহাট', sizeInfo: '৩০০–৪০০ মিলি মিষ্টি পানি', price: 65 },
+        { code: 'medium', name: 'মাঝারি', origin: 'বরিশাল ও পিরোজপুর', sizeInfo: '৪৫০–৫৫০ মিলি ভরপুর পানি', price: 85 },
+        { code: 'large', name: 'বড়', origin: 'দক্ষিণাঞ্চলের সেরা বাগান', sizeInfo: '৬০০–৭৫০+ মিলি প্রিমিয়াম', price: 110 },
+        { code: 'mix', name: 'মিক্স', origin: 'বাছাইকৃত মিক্সড বাগান', sizeInfo: 'ছোট, মাঝারি ও বড় মিক্স', price: 85 }
+      ],
+      deliveryAreas: [
+        { code: 'inside_dhaka', label: 'ঢাকার ভিতরে', charge: 70 },
+        { code: 'around_dhaka', label: 'ঢাকার আশেপাশে', charge: 110 },
+        { code: 'outside_dhaka', label: 'ঢাকার বাইরে', charge: 130 }
+      ],
+      coupons: [
+        { code: 'DAAB10', type: 'PERCENT', value: 10 },
+        { code: 'FRESH50', type: 'FLAT', value: 50 }
+      ],
+      paymentMethods: [
+        { code: 'cod', name: 'Cash on Delivery', account: 'পণ্য হাতে পেয়ে টাকা পরিশোধ', instructions: 'ডেলিভারির সময় নগদ টাকা দিন' },
+        { code: 'bkash', name: 'bKash', account: '017589029 (Monjurul Islam)', instructions: 'Send Money করে নিচে প্রেরকের নাম্বার ও TrxID দিন' },
+        { code: 'nagad', name: 'Nagad', account: '017589029 (Monjurul Islam)', instructions: 'Send Money করে নিচে প্রেরকের নাম্বার ও TrxID দিন' },
+        { code: 'rocket', name: 'Rocket', account: '017589029 (Monjurul Islam)', instructions: 'Send Money করে নিচে প্রেরকের নাম্বার ও TrxID দিন' },
+        { code: 'upay', name: 'Upay', account: '017589029 (Monjurul Islam)', instructions: 'Send Money করে নিচে প্রেরকের নাম্বার ও TrxID দিন' },
+        { code: 'mcash', name: 'mCash', account: '017589029 (Monjurul Islam)', instructions: 'Send Money করে নিচে প্রেরকের নাম্বার ও TrxID দিন' },
+        { code: 'tappay', name: 'TapPay', account: '017589029 (Monjurul Islam)', instructions: 'Send Money করে নিচে প্রেরকের নাম্বার ও TrxID দিন' },
+        { code: 'bank', name: 'Direct Bank Transfer', account: '[ব্যাংকের নাম, অ্যাকাউন্ট নাম: Monjurul Islam, নাম্বার ও ব্রাঞ্চ দিন]', instructions: 'ট্রান্সফার করে নিচে অ্যাকাউন্ট নাম ও রেফারেন্স/TrxID দিন' }
+      ]
+    };
+
+    let state = { config: DEFAULT_CONFIG, selectedProductCode: 'medium', quantity: 10, selectedDeliveryCode: 'inside_dhaka', selectedPaymentCode: 'cod', appliedCoupon: null };
+
+    function isAppsScript() { return typeof google !== 'undefined' && google.script && google.script.run; }
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg; t.style.display = 'block';
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => { t.style.display = 'none'; }, 3200);
+    }
+    function getCoconutSVG(code) {
+      const scale = code === 'small' ? 0.82 : code === 'large' ? 1.06 : 0.94;
+      if (code === 'mix') {
+        return '<svg width="120" height="96" viewBox="0 0 120 96" fill="none" xmlns="http://www.w3.org/2000/svg"><ellipse cx="42" cy="56" rx="22" ry="26" fill="#2e8b57"/><ellipse cx="78" cy="54" rx="24" ry="28" fill="#1e6f43"/><ellipse cx="60" cy="46" rx="26" ry="30" fill="#34a853"/><ellipse cx="60" cy="27" rx="12" ry="5" fill="#e6f7ec"/></svg>';
+      }
+      return `<svg width="100" height="96" viewBox="0 0 100 96" style="transform: scale(${scale})" fill="none" xmlns="http://www.w3.org/2000/svg"><ellipse cx="50" cy="50" rx="31" ry="35" fill="#2ea463"/><path d="M50 15C67 15 81 31 81 50C81 69 67 85 50 85V15Z" fill="#1f8a54"/><ellipse cx="50" cy="25" rx="15" ry="6" fill="#e6f7ec"/><ellipse cx="50" cy="25" rx="9" ry="3.5" fill="#bae6fd"/></svg>`;
+    }
+    function renderSamples() {
+      document.getElementById('samplesGrid').innerHTML = state.config.products.map(p => `
+        <div class="sample-card">
+          <div class="sample-img-box"><span class="size-pill">${p.name} সাইজ</span>${getCoconutSVG(p.code)}</div>
+          <h3>${p.name} ডাব</h3>
+          <ul class="sample-meta">
+            <li><strong>সাইজ:</strong> ${p.sizeInfo}</li>
+            <li><strong>বাগান / এলাকা:</strong> ${p.origin}</li>
+            <li><strong>সর্বনিম্ন অর্ডার:</strong> ১০ পিস</li>
+          </ul>
+          <div class="sample-price-row"><div class="sample-price">৳ ${p.price} <small>/ পিস</small></div></div>
+          <button type="button" class="btn btn-primary" style="width:100%;" onclick="orderSample('${p.code}')">অর্ডার করুন</button>
+        </div>`).join('');
+    }
+    function renderTypeSelector() {
+      document.getElementById('typeSelectorGrid').innerHTML = state.config.products.map(p => `
+        <div class="type-option ${p.code === state.selectedProductCode ? 'active' : ''}" onclick="selectProductType('${p.code}')">
+          <span class="t-name">${p.name}</span><span class="t-price">৳ ${p.price} / পিস</span>
+        </div>`).join('');
+    }
+    function renderDeliverySelector() {
+      document.getElementById('deliveryGrid').innerHTML = state.config.deliveryAreas.map(d => `
+        <div class="delivery-option ${d.code === state.selectedDeliveryCode ? 'active' : ''}" onclick="selectDelivery('${d.code}')">${d.label} — ৳ ${d.charge}</div>`).join('');
+    }
+    function renderPaymentSelector() {
+      const methods = state.config.paymentMethods || DEFAULT_CONFIG.paymentMethods;
+      document.getElementById('paymentGrid').innerHTML = methods.map(m => `
+        <div class="payment-option ${m.code === state.selectedPaymentCode ? 'active' : ''}" onclick="selectPayment('${m.code}')">${m.name}</div>`).join('');
+      const active = methods.find(m => m.code === state.selectedPaymentCode) || methods[0];
+      const box = document.getElementById('paymentDetailsBox');
+      const senderEl = document.getElementById('senderAccountInput');
+      const trxEl = document.getElementById('trxIdInput');
+      const codNote = document.querySelector('.cod-note');
+      if (active && active.code !== 'cod') {
+        box.classList.add('show');
+        document.getElementById('paymentMethodTitle').textContent = active.name + ' পেমেন্ট তথ্য';
+        document.getElementById('paymentInstructions').textContent = active.instructions || '';
+        document.getElementById('paymentAccountInfo').textContent = active.account || '';
+        senderEl.required = true;
+        trxEl.required = true;
+        if (codNote) codNote.textContent = '🔒 ' + active.name + ' পেমেন্ট যাচাই করে আপনার অর্ডার কনফার্ম করা হবে।';
+      } else {
+        box.classList.remove('show');
+        senderEl.required = false;
+        trxEl.required = false;
+        if (codNote) codNote.textContent = '⚡ Cash on delivery — pay when you receive your order.';
+      }
+    }
+    function selectPayment(code) { state.selectedPaymentCode = code; renderPaymentSelector(); }
+    function copyAccountInfo() {
+      const text = document.getElementById('paymentAccountInfo').textContent;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('অ্যাকাউন্ট তথ্য কপি হয়েছে!')).catch(() => fallbackCopy(text));
+      } else { fallbackCopy(text); }
+    }
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); showToast('অ্যাকাউন্ট তথ্য কপি হয়েছে!'); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+    function updateSummary() {
+      const product = state.config.products.find(p => p.code === state.selectedProductCode) || state.config.products[0];
+      const delivery = state.config.deliveryAreas.find(d => d.code === state.selectedDeliveryCode) || state.config.deliveryAreas[0];
+      const qty = Math.max(10, parseInt(state.quantity, 10) || 10);
+      document.getElementById('selectedItemTitle').textContent = `${product.name} ডাব`;
+      document.getElementById('selectedUnitPriceText').textContent = `৳ ${product.price} / পিস (সর্বনিম্ন ১০ পিস)`;
+      const subtotal = product.price * qty;
+      const deliveryCharge = delivery ? delivery.charge : 0;
+      let discount = 0;
+      const discountRow = document.getElementById('discountRow');
+      if (state.appliedCoupon) {
+        discount = state.appliedCoupon.type === 'PERCENT' ? Math.round((subtotal * state.appliedCoupon.value) / 100) : Math.min(subtotal, state.appliedCoupon.value);
+        discountRow.style.display = 'flex';
+        document.getElementById('appliedCouponName').textContent = state.appliedCoupon.code;
+        document.getElementById('summaryDiscount').textContent = `- ৳ ${discount.toLocaleString('en-US')}`;
+      } else { discountRow.style.display = 'none'; }
+      const grandTotal = Math.max(0, subtotal + deliveryCharge - discount);
+      document.getElementById('summaryItemLabel').textContent = `${product.name} ডাব × ${qty} পিস`;
+      document.getElementById('summaryItemSubtotal').textContent = `৳ ${subtotal.toLocaleString('en-US')}`;
+      document.getElementById('summaryProductTotal').textContent = `৳ ${subtotal.toLocaleString('en-US')}`;
+      document.getElementById('summaryDeliveryCharge').textContent = `৳ ${deliveryCharge.toLocaleString('en-US')}`;
+      document.getElementById('summaryGrandTotal').textContent = `৳ ${grandTotal.toLocaleString('en-US')}`;
+    }
+    function selectProductType(code) { state.selectedProductCode = code; renderTypeSelector(); updateSummary(); }
+    function selectDelivery(code) { state.selectedDeliveryCode = code; renderDeliverySelector(); updateSummary(); }
+    function changeQty(delta) {
+      let next = (parseInt(state.quantity, 10) || 10) + delta;
+      if (next < 10) next = 10;
+      state.quantity = next; document.getElementById('qtyInput').value = next; updateSummary();
+    }
+    function onManualQtyInput() {
+      const val = parseInt(document.getElementById('qtyInput').value, 10);
+      if (!isNaN(val) && val >= 10) { state.quantity = val; updateSummary(); }
+    }
+    function onManualQtyChange() {
+      let val = parseInt(document.getElementById('qtyInput').value, 10);
+      if (isNaN(val) || val < 10) { val = 10; showToast('সর্বনিম্ন অর্ডার ১০ পিস নির্ধারণ করা হয়েছে।'); }
+      state.quantity = val; document.getElementById('qtyInput').value = val; updateSummary();
+    }
+    function orderSample(code) {
+      selectProductType(code);
+      const p = state.config.products.find(item => item.code === code);
+      document.getElementById('order-section').scrollIntoView({ behavior: 'smooth' });
+      showToast(`${p ? p.name : ''} ডাব সিলেক্ট করা হয়েছে। নিচে আপনার তথ্য দিন।`);
+    }
+    function selectPackage(qty, preferredCode) {
+      state.quantity = Math.max(10, qty); document.getElementById('qtyInput').value = state.quantity;
+      if (preferredCode) selectProductType(preferredCode);
+      updateSummary(); document.getElementById('order-section').scrollIntoView({ behavior: 'smooth' });
+      showToast(`${state.quantity} পিসের প্যাকেজ সিলেক্ট করা হয়েছে!`);
+    }
+    function applyCoupon() {
+      const code = document.getElementById('couponInput').value.trim().toUpperCase();
+      const msgEl = document.getElementById('couponMsg');
+      if (!code) { state.appliedCoupon = null; msgEl.textContent = ''; updateSummary(); return; }
+      const found = state.config.coupons.find(c => c.code === code);
+      if (found) { state.appliedCoupon = found; msgEl.style.color = '#15803d'; msgEl.textContent = `✓ কুপন "${found.code}" সফলভাবে প্রয়োগ হয়েছে!`; }
+      else { state.appliedCoupon = null; msgEl.style.color = '#dc2626'; msgEl.textContent = 'দুঃখিত, কুপন কোডটি সঠিক নয়।'; }
+      updateSummary();
+    }
+    function handleOrderSubmit(e) {
+      e.preventDefault(); onManualQtyChange();
+      const payload = {
+        name: document.getElementById('custName').value.trim(),
+        phone: document.getElementById('custPhone').value.trim(),
+        address: document.getElementById('custAddress').value.trim(),
+        productCode: state.selectedProductCode,
+        quantity: state.quantity,
+        deliveryCode: state.selectedDeliveryCode,
+        couponCode: state.appliedCoupon ? state.appliedCoupon.code : '',
+        paymentCode: state.selectedPaymentCode,
+        senderAccount: document.getElementById('senderAccountInput').value.trim(),
+        trxId: document.getElementById('trxIdInput').value.trim()
+      };
+      const btn = document.getElementById('submitBtn'); btn.disabled = true; btn.textContent = 'অর্ডার প্রসেস হচ্ছে...';
+      if (isAppsScript()) {
+        google.script.run.withSuccessHandler(res => {
+          btn.disabled = false; btn.textContent = 'অর্ডার কনফার্ম করুন'; showSuccessModal(res);
+          document.getElementById('orderForm').reset(); state.quantity = 10; state.appliedCoupon = null;
+          document.getElementById('couponMsg').textContent = ''; document.getElementById('qtyInput').value = 10; updateSummary();
+        }).withFailureHandler(err => {
+          btn.disabled = false; btn.textContent = 'অর্ডার কনফার্ম করুন'; showToast(err.message || 'অর্ডার সাবমিট করতে সমস্যা হয়েছে।');
+        }).submitOrder(payload);
+      } else {
+        setTimeout(() => {
+          const p = state.config.products.find(x => x.code === payload.productCode);
+          const today = new Date().toISOString().slice(0, 10);
+          btn.disabled = false; btn.textContent = 'অর্ডার কনফার্ম করুন';
+          const pm = (state.config.paymentMethods || DEFAULT_CONFIG.paymentMethods).find(m => m.code === payload.paymentCode); showSuccessModal({ orderId: 'DAAB-PREVIEW-001', dateSheet: today, productName: p ? p.name : 'মাঝারি', quantity: payload.quantity, totalPayable: document.getElementById('summaryGrandTotal').textContent, paymentMethod: pm ? pm.name : 'Cash on Delivery' });
+        }, 450);
+      }
+    }
+    function showSuccessModal(res) {
+      const totalDisplay = typeof res.totalPayable === 'number' ? `৳ ${res.totalPayable.toLocaleString('en-US')}` : res.totalPayable;
+      document.getElementById('modalDetails').innerHTML = `
+        <div><strong>অর্ডার আইডি:</strong> ${res.orderId}</div>
+        <div><strong>ডাবের ধরন:</strong> ${res.productName} ডাব</div>
+        <div><strong>পরিমাণ:</strong> ${res.quantity} পিস</div>
+        <div><strong>সর্বমোট বিল:</strong> ${totalDisplay}</div>
+        <div><strong>পেমেন্ট মেথড:</strong> ${res.paymentMethod || 'Cash on Delivery'}</div>
+        <div><strong>শিট রেকর্ড তারিখ:</strong> ${res.dateSheet}</div>`;
+      document.getElementById('successModal').classList.add('open');
+    }
+    function closeModal() { document.getElementById('successModal').classList.remove('open'); }
+    function initApp() {
+      renderSamples(); renderTypeSelector(); renderDeliverySelector(); renderPaymentSelector(); updateSummary();
+      if (isAppsScript()) {
+        google.script.run.withSuccessHandler(cfg => {
+          if (cfg && cfg.products && cfg.products.length) {
+            state.config = cfg;
+            state.selectedProductCode = cfg.products[1] ? cfg.products[1].code : cfg.products[0].code;
+            if (cfg.deliveryAreas && cfg.deliveryAreas.length) state.selectedDeliveryCode = cfg.deliveryAreas[0].code;
+            if (cfg.paymentMethods && cfg.paymentMethods.length) state.selectedPaymentCode = cfg.paymentMethods[0].code;
+            renderSamples(); renderTypeSelector(); renderDeliverySelector(); renderPaymentSelector(); updateSummary();
+          }
+        }).getConfig();
+      }
+    }
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
